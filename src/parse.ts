@@ -64,3 +64,11 @@ export function parse(text: string): Lesson[] {
   }
   return lessons;
 }
+
+/** content/deep/*.md: "## Lesson title" followed by its full chapter. */
+export function parseDeep(text: string): [string, string][] {
+  return text.replace(/\r\n/g, '\n').split(/^## /m).slice(1).map((block) => {
+    const end = block.indexOf('\n');
+    return [slug(block.slice(0, end)), block.slice(end + 1).trim()];
+  });
+}
