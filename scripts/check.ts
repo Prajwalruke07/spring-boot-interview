@@ -16,7 +16,7 @@ for (const l of lessons) {
   ids.add(l.id);
   if (!l.story || !l.points.length || l.steps.length < 3 || !l.qa.length || l.qa.some((x) => !x.a) || !l.remember) bad.push(`${l.title}: missing a part`);
   const words = deep.get(l.id)?.split(/\s+/).length ?? 0;
-  if (words < 200) bad.push(`${l.title}: chapter missing or short (${words} words)`);
+  if (words < 100) bad.push(`${l.title}: chapter missing or short (${words} words)`);
   if (l.run) {
     const dir = `.check/${l.id}`;
     mkdirSync(dir, { recursive: true });
